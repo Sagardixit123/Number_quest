@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b18">
+  <meta name="description" content="A neon-drenched number guessing challenge. Pick a difficulty, trust your instincts, and climb the leaderboard.">
+  <title>Number Quest — Find the signal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Number Quest home"><span class="brand-mark">N<span>Q</span></span><span>NUMBER<span class="brand-light">QUEST</span></span></a>
+    <nav class="top-actions" aria-label="Game controls">
+      <button class="icon-button" id="sound-toggle" type="button" aria-label="Mute sounds" title="Toggle sound"><span id="sound-icon">♫</span></button>
+      <button class="icon-button" id="theme-toggle" type="button" aria-label="Switch to light theme" title="Toggle theme"><span id="theme-icon">☼</span></button>
+      <span class="connection-pill" id="connection-status"><span class="status-dot"></span><span id="connection-label">LOCAL MODE</span></span>
+    </nav>
+  </header>
+
+  <main class="shell">
+    <section class="view welcome-view" id="welcome-screen" aria-labelledby="welcome-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-line"></span> A MIND-BENDING NUMBER GAME</p>
+        <h1 id="welcome-title">Find the<br><span class="gradient-text">signal.</span></h1>
+        <p class="hero-description">A secret number is hiding in the noise. Read the clues, trust your instincts, and lock in your guess before the clock runs out.</p>
+        <div class="hero-actions">
+          <button class="button button-primary" id="start-button" type="button">Start your quest <span aria-hidden="true">↗</span></button>
+          <button class="button button-quiet" id="leaderboard-button" type="button">View leaderboard <span aria-hidden="true">→</span></button>
+        </div>
+        <div class="hero-meta"><span><span class="meta-spark">✦</span> 3 difficulty levels</span><span class="meta-divider"></span><span>Made for curious minds</span></div>
+      </div>
+      <div class="hero-art" aria-label="A glowing number-grid illustration">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="signal-card"><span class="signal-label">HIDDEN SIGNAL</span><span class="signal-number" aria-hidden="true">?</span><span class="signal-range">001 — 500</span><span class="signal-wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+        <span class="float-chip chip-one">HIGHER ↑</span><span class="float-chip chip-two">LOWER ↓</span><span class="float-chip chip-three">● SIGNAL DETECTED</span>
+        <div class="grid-stamp">Nº 01<br><span>QUEST</span></div>
+      </div>
+      <div class="welcome-bottom"><span>01 / THE BRIEF</span><span>SCROLL LESS. THINK MORE.</span><span class="bottom-spark">✳</span></div>
+    </section>
+
+    <section class="view panel-view hidden" id="setup-screen" aria-labelledby="setup-title">
+      <div class="panel-heading"><button class="back-button" type="button" data-screen="welcome-screen" aria-label="Back to home">←</button><div><p class="eyebrow">YOUR NEXT CHALLENGE</p><h2 id="setup-title">Set the <span class="gradient-text">stage.</span></h2></div></div>
+      <div class="setup-layout">
+        <form class="setup-card" id="setup-form">
+          <label class="field-label" for="player-name">PLAYER NAME</label>
+          <input id="player-name" name="playerName" type="text" maxlength="24" autocomplete="nickname" placeholder="What should we call you?" required>
+          <p class="field-hint">Up to 24 characters. This name appears on your scorecard.</p>
+          <fieldset class="difficulty-field">
+            <legend class="field-label">CHOOSE YOUR DIFFICULTY</legend>
+            <label class="difficulty-option"><input type="radio" name="difficulty" value="easy"><span class="difficulty-card"><span class="difficulty-name">Easy<span class="difficulty-dot dot-easy"></span></span><span class="difficulty-range">1—50 · 10 tries</span><span class="difficulty-note">Warm up your instincts</span></span></label>
+            <label class="difficulty-option"><input type="radio" name="difficulty" value="medium" checked><span class="difficulty-card"><span class="difficulty-name">Medium<span class="difficulty-dot dot-medium"></span></span><span class="difficulty-range">1—100 · 7 tries</span><span class="difficulty-note">A little more signal, a little more noise</span></span></label>
+            <label class="difficulty-option"><input type="radio" name="difficulty" value="hard"><span class="difficulty-card"><span class="difficulty-name">Hard<span class="difficulty-dot dot-hard"></span></span><span class="difficulty-range">1—500 · 8 tries</span><span class="difficulty-note">For the fearless number hunter</span></span></label>
+          </fieldset>
+          <button class="button button-primary button-wide" type="submit">Enter the arena <span aria-hidden="true">↗</span></button>
+        </form>
+        <aside class="rules-card"><span class="rules-index">FIELD NOTES / 01</span><div class="rules-icon">⌁</div><h3>How to play</h3><ul><li><span>01</span><p>We hide a number inside your chosen range.</p></li><li><span>02</span><p>Guess it before your attempts run out.</p></li><li><span>03</span><p>Use “too high” and “too low” to narrow it down.</p></li></ul><div class="personal-best"><span>YOUR PERSONAL BEST</span><strong id="setup-best">0 <small>PTS</small></strong></div></aside>
+      </div>
+    </section>
+
+    <section class="view game-view hidden" id="game-screen" aria-labelledby="game-title">
+      <div class="game-topline"><button class="back-button" id="quit-button" type="button" aria-label="Quit round">←</button><div><p class="eyebrow">NUMBER QUEST / LIVE ROUND</p><h2 id="game-title">Stay on <span class="gradient-text">target.</span></h2></div><span class="difficulty-badge" id="game-difficulty">MEDIUM</span></div>
+      <div class="game-grid">
+        <div class="game-main">
+          <div class="status-strip"><div class="status-cell"><span class="stat-label">RANGE</span><strong id="range-stat">001 — 100</strong></div><div class="status-cell"><span class="stat-label">TIME ELAPSED</span><strong id="timer-stat">00:00</strong></div><div class="status-cell"><span class="stat-label">TRIES LEFT</span><strong id="attempt-stat">07 <small>/ 07</small></strong></div></div>
+          <div class="guess-card"><p class="guess-kicker">THE NUMBER IS SOMEWHERE BETWEEN</p><div class="range-visual"><span id="range-low">001</span><div class="range-track"><span class="range-track-glow"></span><i></i><i></i><i></i><i></i><i></i></div><span id="range-high">100</span></div><p class="guess-prompt" id="guess-prompt">What’s your first instinct?</p>
+            <form class="guess-form" id="guess-form" novalidate><label class="sr-only" for="guess-input">Your number guess</label><input id="guess-input" type="number" inputmode="numeric" placeholder="?" autocomplete="off" required><button class="button button-primary guess-button" type="submit">Lock it in <span aria-hidden="true">↗</span></button></form>
+            <p class="guess-feedback" id="guess-feedback" role="status" aria-live="polite">A good hunch can change everything.</p>
+          </div>
+          <div class="attempt-meter"><div class="meter-heading"><span>ATTEMPTS REMAINING</span><span id="attempt-caption">7 OF 7</span></div><div class="meter-track" id="attempt-meter" role="progressbar" aria-label="Attempts remaining" aria-valuemin="0" aria-valuemax="7" aria-valuenow="7"><span></span></div></div>
+        </div>
+        <aside class="history-card"><div class="history-head"><div><p class="eyebrow">YOUR TRAIL</p><h3>Past guesses</h3></div><span class="history-count" id="guess-count">00</span></div><ol class="guess-list" id="guess-list" aria-live="polite"><li class="empty-guess">Your first guess goes here.</li></ol><div class="hint-box"><span>✦</span><p id="hint-text">Every guess gets you closer. Make it count.</p></div></aside>
+      </div>
+    </section>
+
+    <section class="view result-view hidden" id="result-screen" aria-labelledby="result-title">
+      <div class="result-orb" aria-hidden="true"><span id="result-number">42</span><i>THE SIGNAL</i></div>
+      <p class="eyebrow" id="result-eyebrow">SIGNAL ACQUIRED</p><h2 id="result-title">That’s your <span class="gradient-text">number.</span></h2><p class="result-message" id="result-message">Instincts like yours are hard to fake.</p>
+      <div class="result-stats"><div><span>SCORE EARNED</span><strong id="result-score">0000</strong><small>POINTS</small></div><div><span>GUESSES USED</span><strong id="result-attempts">0</strong><small>TRIES</small></div><div><span>TIME ELAPSED</span><strong id="result-time">00:00</strong><small>MIN:SEC</small></div><div><span>WIN STREAK</span><strong id="result-streak">0</strong><small>IN A ROW</small></div></div>
+      <p class="score-formula">Score = (1,000 + remaining tries × 100 + max(0, 300 − seconds × 5) + streak × 50) × difficulty multiplier.</p>
+      <div class="result-actions"><button class="button button-primary" id="play-again-button" type="button">Play again <span aria-hidden="true">↗</span></button><button class="button button-quiet" id="history-button" type="button">Game history <span aria-hidden="true">→</span></button></div>
+    </section>
+
+    <section class="view panel-view hidden" id="leaderboard-screen" aria-labelledby="leaderboard-title">
+      <div class="panel-heading"><button class="back-button" type="button" data-screen="welcome-screen" aria-label="Back to home">←</button><div><p class="eyebrow">THE HALL OF SIGNALS</p><h2 id="leaderboard-title">Top <span class="gradient-text">hunters.</span></h2></div></div>
+      <div class="table-card"><div class="table-toolbar"><p>THE BEST SCORES, ALL IN ONE PLACE.</p><span id="leaderboard-mode">YOUR DEVICE</span></div><div class="table-scroll"><table><thead><tr><th>RANK</th><th>PLAYER</th><th>MODE</th><th>GUESSES</th><th>SCORE</th></tr></thead><tbody id="leaderboard-body"></tbody></table></div><p class="empty-table hidden" id="leaderboard-empty">No scores yet. Your name could be first on the board.</p></div>
+      <button class="button button-primary" id="leaderboard-play-button" type="button">Start a round <span aria-hidden="true">↗</span></button>
+    </section>
+
+    <section class="view panel-view hidden" id="history-screen" aria-labelledby="history-title">
+      <div class="panel-heading"><button class="back-button" id="history-back" type="button" data-screen="welcome-screen" aria-label="Back">←</button><div><p class="eyebrow">YOUR PERSONAL ARCHIVE</p><h2 id="history-title">Every <span class="gradient-text">attempt.</span></h2></div></div>
+      <div class="table-card"><div class="table-toolbar"><p>YOUR LAST 20 ROUNDS ON THIS DEVICE.</p><span id="history-total">0 ROUNDS</span></div><div class="table-scroll"><table><thead><tr><th>DATE</th><th>MODE</th><th>RESULT</th><th>GUESSES</th><th>SCORE</th></tr></thead><tbody id="history-body"></tbody></table></div><p class="empty-table hidden" id="history-empty">Your story starts with the next round.</p></div>
+    </section>
+    <footer class="site-footer"><span>NUMBER QUEST <span class="footer-dot">✳</span> A GAME OF PATIENCE & PATTERN</span><button type="button" id="footer-history">YOUR GAME HISTORY ↗</button></footer>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </main>
+  <script src="js/config.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
